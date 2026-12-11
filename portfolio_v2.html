@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keerthu cloud portfolio</title>
+
+<!-- Fonts: Sora (headings), Inter (body), JetBrains Mono (code) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@500;600;700;800&display=swap">
+
+<!-- Bootstrap CSS: grid, navbar, buttons, forms -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+<!-- Tailwind (Play CDN): utility classes for spacing, sizes, colors -->
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    prefix: 'tw-',                       // tw- prefix avoids clashes with Bootstrap
+    corePlugins: { preflight: false },   // Bootstrap's reset is used instead
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['Sora', 'system-ui', 'sans-serif'],
+          body: ['Inter', 'system-ui', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+        },
+        // Theme colors as Tailwind classes (tw-text-accent, tw-bg-surface ...)
+        colors: {
+          bg: 'var(--bg)', surface: 'var(--surface)', raised: 'var(--raised)',
+          fg: 'var(--fg)', muted: 'var(--muted)', line: 'var(--line)',
+          accent: 'var(--accent)', 'accent-soft': 'var(--accent-soft)',
+          amber: 'var(--amber)', ok: 'var(--ok)'
+        }
+      }
+    }
+  };
+</script>
+
+<style>
+  /* Theme colors (dark default). Change here, updates everywhere. */
+  :root {
+    --bg: #0b1220;          /* page background: deep night-sky navy */
+    --surface: #111a2e;     /* cards and panels */
+    --raised: #17233d;      /* inputs, chips */
+    --fg: #e6edf8;          /* main text */
+    --muted: #8d9bb5;       /* secondary text */
+    --line: #22314f;        /* borders */
+    --accent: #4cc2ff;      /* sky blue: links, buttons, highlights */
+    --accent-ink: #06111f;  /* text on top of accent buttons */
+    --accent-soft: rgba(76, 194, 255, .12);
+    --amber: #ffb547;       /* second highlight: regions, warnings */
+    --ok: #3ddc97;          /* "running" / healthy status */
+    --grid: rgba(76, 194, 255, .07);
+    color-scheme: dark;
+  }
+  /* Light theme: used when the viewer's system is light (and not forced dark) */
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f3f7fc; --surface: #ffffff; --raised: #eaf1fa; --fg: #0d1a2e; --muted: #56657e;
+      --line: #d5e0ee; --accent: #0a78c2; --accent-ink: #ffffff; --accent-soft: rgba(10, 120, 194, .1);
+      --amber: #b86e00; --ok: #0e8a5a; --grid: rgba(10, 120, 194, .07);
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f3f7fc; --surface: #ffffff; --raised: #eaf1fa; --fg: #0d1a2e; --muted: #56657e;
+    --line: #d5e0ee; --accent: #0a78c2; --accent-ink: #ffffff; --accent-soft: rgba(10, 120, 194, .1);
+    --amber: #b86e00; --ok: #0e8a5a; --grid: rgba(10, 120, 194, .07);
+    color-scheme: light;
+  }
+
+  /* Point Bootstrap's --bs-* variables at our theme colors */
+  :root {
+    --bs-body-bg: var(--bg);
+    --bs-body-color: var(--fg);
+    --bs-border-color: var(--line);
+    --bs-secondary-color: var(--muted);
+    --bs-emphasis-color: var(--fg);
+    --bs-body-font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --bs-form-invalid-color: #ff7b7b;
+    --bs-form-invalid-border-color: #ff7b7b;
+  }
+
+  /* Base styles */
+  body { background: var(--bg); color: var(--fg); font-size: 16px; line-height: 1.6; }
+  h1, h2, h3 { font-family: Sora, system-ui, sans-serif; text-wrap: balance; letter-spacing: -0.02em; }
+  code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  a { color: var(--accent); }
+  /* Side padding for every band; max() keeps it clear of phone notches */
+  .gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .container { padding-left: 0; padding-right: 0; }      /* .gutter already pads */
+  section { scroll-margin-top: 80px; }                   /* anchor links land below the sticky nav */
+
+  /* Blueprint grid behind the hero: two repeating 1px gradients */
+  .grid-bg {
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Navbar: frosted sticky bar */
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 1031; background: var(--bg); }
+  .site-nav {
+    top: env(safe-area-inset-top, 0px);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(12px);                         /* frosted glass effect */
+    border-bottom: 1px solid var(--line);
+  }
+  .site-nav .nav-link { color: var(--muted); font-weight: 500; }
+  .site-nav .nav-link:hover, .site-nav .nav-link:focus-visible { color: var(--fg); }
+  .navbar-toggler { border-color: var(--line); color: var(--fg); }
+  /* Replace Bootstrap's image hamburger with a CSS one that follows the theme */
+  .navbar-toggler-icon { background-image: none; display: grid; place-items: center; }
+  .navbar-toggler-icon::before { content: ""; width: 20px; height: 2px; background: currentColor; box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor; }
+
+  /* Custom Bootstrap buttons: just new --bs-btn-* values */
+  .btn-accent {
+    --bs-btn-bg: var(--accent); --bs-btn-color: var(--accent-ink); --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-bg: var(--fg); --bs-btn-hover-color: var(--bg); --bs-btn-hover-border-color: var(--fg);
+    --bs-btn-active-bg: var(--fg); --bs-btn-active-color: var(--bg); --bs-btn-active-border-color: var(--fg);
+    font-weight: 600;
+  }
+  .btn-line {
+    --bs-btn-color: var(--fg); --bs-btn-border-color: var(--line);
+    --bs-btn-hover-bg: var(--raised); --bs-btn-hover-color: var(--fg); --bs-btn-hover-border-color: var(--accent);
+    --bs-btn-active-bg: var(--raised); --bs-btn-active-color: var(--fg); font-weight: 600;
+  }
+  /* Visible keyboard focus on everything clickable */
+  .btn:focus-visible, a:focus-visible, .form-control:focus { outline: 2px solid var(--accent); outline-offset: 2px; box-shadow: none; }
+
+  /* Terminal window in hero */
+  .terminal { background: #070d18; border: 1px solid var(--line); color: #cfe0f5; }
+  .terminal .prompt { color: #3ddc97; }
+  .terminal .cmd { color: #ffffff; }
+  .terminal .dim { color: #6f80a0; }
+  .terminal .hi { color: #4cc2ff; }
+  .terminal .warn { color: #ffb547; }
+  .cursor { display: inline-block; width: .6em; height: 1.1em; vertical-align: -0.2em; background: #3ddc97; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Pulsing "online" dot */
+  .pulse { animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+  /* Architecture diagram: dashed lines animate to show traffic */
+  .arch-wrap { overflow-x: auto; }                       /* scrolls sideways on phones */
+  .arch { min-width: 680px; width: 100%; height: auto; display: block; }
+  .arch .node { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .arch .node-hi { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+  .arch .pod { fill: var(--raised); stroke: var(--ok); stroke-width: 1.5; }
+  .arch .label { fill: var(--fg); font: 600 13px Sora, system-ui, sans-serif; }
+  .arch .sub { fill: var(--muted); font: 400 11px "JetBrains Mono", monospace; }
+  .arch .flow { stroke: var(--accent); stroke-width: 2; fill: none; stroke-dasharray: 6 6; animation: flow 1.2s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -24; } }
+
+  /* Service + project cards */
+  .panel { background: var(--surface); border: 1px solid var(--line); }
+  .deploy { transition: border-color .2s, transform .2s; }
+  .deploy:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .chip { font-family: "JetBrains Mono", monospace; font-size: 12px; background: var(--accent-soft); color: var(--accent); }
+  .region { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--amber); }
+  .meter { height: 6px; background: var(--raised); }
+  .meter > span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+
+  /* Git-log timeline: line + commit dots */
+  .gitlog { border-left: 2px solid var(--line); }
+  .commit::before {                                     /* the commit dot on the line */
+    content: ""; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px;
+    border-radius: 50%; background: var(--bg); border: 2px solid var(--amber);
+  }
+  .hash { color: var(--amber); }
+
+  /* Form inputs recolored */
+  .form-control { background: var(--raised); color: var(--fg); border-color: var(--line); }
+  .form-control:focus { background: var(--raised); color: var(--fg); border-color: var(--accent); }
+  .form-control::placeholder { color: var(--muted); opacity: .8; }
+  .form-label { font-weight: 500; font-size: 14px; }
+
+
+  .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 13px; letter-spacing: .04em; color: var(--accent); }
+  .eyebrow::before { content: "# "; color: var(--muted); }
+
+  /* Turn off motion for people who ask their OS for less of it */
+  @media (prefers-reduced-motion: reduce) {
+    .pulse, .cursor, .arch .flow { animation: none; }
+    .deploy { transition: none; } .deploy:hover { transform: none; }
+  }
+</style>
+
+</head>
+<body>
+<!-- Navbar: Bootstrap collapse menu below 768px -->
+<nav class="navbar navbar-expand-md sticky-top site-nav gutter">
+  <div class="container">
+    <a class="navbar-brand tw-font-mono tw-font-bold tw-text-fg" href="#top">
+      <span class="tw-text-ok">~/</span>keerthu<span class="tw-text-accent">.cloud</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Open menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto tw-gap-1 md:tw-gap-4 tw-py-3 md:tw-py-0">
+        <li class="nav-item"><a class="nav-link" href="#stack">Stack</a></li>
+        <li class="nav-item"><a class="nav-link" href="#deployments">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#log">Experience</a></li>
+        <li class="nav-item"><a class="btn btn-accent btn-sm tw-px-4 tw-mt-2 md:tw-mt-0" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- Hero: Bootstrap row/col (stacks on phones), Tailwind for spacing and text size -->
+  <section class="grid-bg gutter tw-pt-14 tw-pb-16 md:tw-pt-20 md:tw-pb-20">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <span class="d-inline-flex align-items-center tw-gap-2 tw-rounded-full tw-border tw-border-solid tw-border-line tw-bg-surface tw-px-3 tw-py-1 tw-text-sm tw-text-muted tw-font-mono">
+            <span class="pulse tw-inline-block tw-h-2 tw-w-2 tw-rounded-full tw-bg-ok"></span>
+            status: available · India (IST)
+          </span>
+          <h1 class="tw-mt-5 tw-text-4xl md:tw-text-6xl tw-font-extrabold tw-leading-[1.05]">
+            Hi, I'm Keerthu.<br>
+            <span class="tw-text-accent">I ship infrastructure</span> that stays up.
+          </h1>
+          <p class="tw-mt-5 tw-text-lg tw-text-muted tw-max-w-xl">
+            Cloud and DevOps engineer. I design AWS setups, run Kubernetes clusters and build CI/CD pipelines so developers can ship many times a day without paging anyone at 3 a.m.
+          </p>
+          <div class="d-flex flex-wrap tw-gap-3 tw-mt-7">
+            <a href="#deployments" class="btn btn-accent btn-lg tw-px-6">View projects</a>
+            <a href="#contact" class="btn btn-line btn-lg tw-px-6">Let's talk</a>
+          </div>
+          <!-- Quick stats: Bootstrap d-flex + Tailwind spacing -->
+          <dl class="d-flex flex-wrap tw-gap-8 tw-mt-10 tw-mb-0">
+            <div><dt class="tw-text-xs tw-text-muted tw-font-mono tw-font-normal">uptime (12 mo)</dt><dd class="tw-text-2xl tw-font-display tw-font-bold tw-m-0">99.97%</dd></div>
+            <div><dt class="tw-text-xs tw-text-muted tw-font-mono tw-font-normal">deploys / week</dt><dd class="tw-text-2xl tw-font-display tw-font-bold tw-m-0">140+</dd></div>
+            <div><dt class="tw-text-xs tw-text-muted tw-font-mono tw-font-normal">cloud bill cut</dt><dd class="tw-text-2xl tw-font-display tw-font-bold tw-m-0">−38%</dd></div>
+          </dl>
+        </div>
+
+        <!-- Terminal window: pure HTML + custom CSS (.terminal) -->
+        <div class="col-lg-6">
+          <div class="terminal tw-rounded-xl tw-shadow-2xl tw-overflow-hidden">
+            <div class="d-flex align-items-center tw-gap-2 tw-px-4 tw-py-3 tw-border-0 tw-border-b tw-border-solid tw-border-[#1c2840]" aria-hidden="true">
+              <span class="tw-h-3 tw-w-3 tw-rounded-full tw-bg-[#ff6b5f]"></span>
+              <span class="tw-h-3 tw-w-3 tw-rounded-full tw-bg-[#ffbd2e]"></span>
+              <span class="tw-h-3 tw-w-3 tw-rounded-full tw-bg-[#28c840]"></span>
+              <span class="tw-ml-3 tw-text-xs tw-font-mono dim">keerthu@prod-cluster: ~</span>
+            </div>
+<pre class="tw-m-0 tw-p-5 tw-font-mono tw-text-[13px] tw-leading-7 tw-overflow-x-auto" style="color:inherit"><span class="prompt">$</span> <span class="cmd">whoami</span>
+keerthu · cloud &amp; devops engineer
+<span class="prompt">$</span> <span class="cmd">kubectl get pods -n portfolio</span>
+<span class="dim">NAME              READY  STATUS   AGE</span>
+terraform-0       1/1    <span class="prompt">Running</span>  4y
+kubernetes-0      1/1    <span class="prompt">Running</span>  3y
+github-actions-0  1/1    <span class="prompt">Running</span>  4y
+observability-0   1/1    <span class="prompt">Running</span>  2y
+<span class="prompt">$</span> <span class="cmd">aws sts get-caller-identity</span> <span class="dim">--query Role</span>
+<span class="hi">"open-to-new-projects"</span>
+<span class="prompt">$</span> <span class="cursor"></span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture diagram: inline SVG, colors from CSS -->
+  <section class="gutter tw-py-14 tw-border-0 tw-border-y tw-border-solid tw-border-line tw-bg-surface">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end tw-gap-3 tw-mb-6">
+        <div>
+          <p class="eyebrow tw-mb-2">reference architecture</p>
+          <h2 class="tw-text-2xl md:tw-text-3xl tw-font-bold tw-m-0">The kind of setup I build</h2>
+        </div>
+        <p class="tw-text-muted tw-text-sm tw-m-0 tw-max-w-md">A request's path through a typical production stack I run: edge cache, load balancer, autoscaling pods, managed data.</p>
+      </div>
+      <div class="arch-wrap">
+        <svg class="arch" viewBox="0 0 900 250" role="img" aria-label="Users go through a CDN and load balancer to a Kubernetes cluster with three pods, which talk to a Postgres database and object storage.">
+          <!-- flow lines -->
+          <path class="flow" d="M110 125 H170" />
+          <path class="flow" d="M290 125 H350" />
+          <path class="flow" d="M470 125 H520" />
+          <path class="flow" d="M760 125 H780 V70 H790" />
+          <path class="flow" d="M760 125 H780 V180 H790" />
+          <!-- users -->
+          <rect class="node" x="10" y="95" width="100" height="60" rx="10" />
+          <text class="label" x="60" y="122" text-anchor="middle">Users</text>
+          <text class="sub" x="60" y="140" text-anchor="middle">HTTPS</text>
+          <!-- CDN -->
+          <rect class="node" x="170" y="95" width="120" height="60" rx="10" />
+          <text class="label" x="230" y="122" text-anchor="middle">CloudFront</text>
+          <text class="sub" x="230" y="140" text-anchor="middle">CDN + WAF</text>
+          <!-- LB -->
+          <rect class="node" x="350" y="95" width="120" height="60" rx="10" />
+          <text class="label" x="410" y="122" text-anchor="middle">ALB</text>
+          <text class="sub" x="410" y="140" text-anchor="middle">load balancer</text>
+          <!-- cluster -->
+          <rect class="node-hi" x="520" y="30" width="240" height="190" rx="14" />
+          <text class="label" x="640" y="56" text-anchor="middle">EKS cluster</text>
+          <text class="sub" x="640" y="74" text-anchor="middle">ap-south-1 · autoscaling</text>
+          <rect class="pod" x="540" y="100" width="60" height="50" rx="8" />
+          <rect class="pod" x="610" y="100" width="60" height="50" rx="8" />
+          <rect class="pod" x="680" y="100" width="60" height="50" rx="8" />
+          <text class="sub" x="570" y="129" text-anchor="middle">api</text>
+          <text class="sub" x="640" y="129" text-anchor="middle">api</text>
+          <text class="sub" x="710" y="129" text-anchor="middle">worker</text>
+          <text class="sub" x="640" y="195" text-anchor="middle">HPA: 3 → 30 pods</text>
+          <!-- data -->
+          <rect class="node" x="790" y="40" width="100" height="60" rx="10" />
+          <text class="label" x="840" y="67" text-anchor="middle">RDS</text>
+          <text class="sub" x="840" y="85" text-anchor="middle">Postgres</text>
+          <rect class="node" x="790" y="150" width="100" height="60" rx="10" />
+          <text class="label" x="840" y="177" text-anchor="middle">S3</text>
+          <text class="sub" x="840" y="195" text-anchor="middle">objects</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills: Bootstrap grid, 1 / 2 / 4 columns by screen width -->
+  <section id="stack" class="gutter tw-py-16">
+    <div class="container">
+      <p class="eyebrow tw-mb-2">stack</p>
+      <h2 class="tw-text-3xl md:tw-text-4xl tw-font-bold tw-mb-8">Services I run every day</h2>
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3">
+          <div class="panel tw-rounded-xl tw-p-5 tw-h-full">
+            <div class="d-flex justify-content-between align-items-center tw-mb-3">
+              <h3 class="tw-text-lg tw-font-semibold tw-m-0">Cloud</h3>
+              <span class="tw-text-xs tw-font-mono tw-text-ok">● running</span>
+            </div>
+            <p class="tw-text-sm tw-text-muted tw-mb-4">AWS (EC2, EKS, Lambda, RDS, S3, IAM), some GCP</p>
+            <div class="meter tw-rounded-full"><span style="width:92%"></span></div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="panel tw-rounded-xl tw-p-5 tw-h-full">
+            <div class="d-flex justify-content-between align-items-center tw-mb-3">
+              <h3 class="tw-text-lg tw-font-semibold tw-m-0">Containers</h3>
+              <span class="tw-text-xs tw-font-mono tw-text-ok">● running</span>
+            </div>
+            <p class="tw-text-sm tw-text-muted tw-mb-4">Docker, Kubernetes, Helm, Argo CD</p>
+            <div class="meter tw-rounded-full"><span style="width:88%"></span></div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="panel tw-rounded-xl tw-p-5 tw-h-full">
+            <div class="d-flex justify-content-between align-items-center tw-mb-3">
+              <h3 class="tw-text-lg tw-font-semibold tw-m-0">IaC &amp; CI/CD</h3>
+              <span class="tw-text-xs tw-font-mono tw-text-ok">● running</span>
+            </div>
+            <p class="tw-text-sm tw-text-muted tw-mb-4">Terraform, GitHub Actions, Jenkins, Ansible</p>
+            <div class="meter tw-rounded-full"><span style="width:90%"></span></div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="panel tw-rounded-xl tw-p-5 tw-h-full">
+            <div class="d-flex justify-content-between align-items-center tw-mb-3">
+              <h3 class="tw-text-lg tw-font-semibold tw-m-0">Observability</h3>
+              <span class="tw-text-xs tw-font-mono tw-text-ok">● running</span>
+            </div>
+            <p class="tw-text-sm tw-text-muted tw-mb-4">Prometheus, Grafana, Loki, CloudWatch</p>
+            <div class="meter tw-rounded-full"><span style="width:80%"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects: Bootstrap grid; tw-mt-auto keeps tags at card bottom -->
+  <section id="deployments" class="gutter tw-py-16 tw-bg-surface tw-border-0 tw-border-y tw-border-solid tw-border-line">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end tw-gap-3 tw-mb-8">
+        <div>
+          <p class="eyebrow tw-mb-2">deployments</p>
+          <h2 class="tw-text-3xl md:tw-text-4xl tw-font-bold tw-m-0">Selected projects</h2>
+        </div>
+        <a href="https://github.com" class="tw-font-semibold tw-no-underline tw-font-mono tw-text-sm">git clone github.com/keerthu →</a>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <article class="panel deploy tw-bg-bg tw-h-full tw-rounded-xl tw-p-6 d-flex flex-column">
+            <div class="d-flex justify-content-between tw-mb-3">
+              <span class="region">ap-south-1</span>
+              <span class="tw-text-xs tw-font-mono tw-text-ok">✓ deployed</span>
+            </div>
+            <h3 class="tw-text-xl tw-font-semibold">Zero-downtime EKS migration</h3>
+            <p class="tw-text-muted tw-text-sm">Moved a fintech's 40 services from EC2 VMs to Kubernetes with blue-green rollouts and no customer-facing outage.</p>
+            <p class="tw-text-sm tw-font-semibold tw-text-ok tw-font-mono">deploy time 45 min → 6 min</p>
+            <div class="d-flex flex-wrap tw-gap-2 tw-mt-auto tw-pt-2">
+              <span class="chip tw-rounded-md tw-px-2 tw-py-1">EKS</span>
+              <span class="chip tw-rounded-md tw-px-2 tw-py-1">Helm</span>
+              <span class="chip tw-rounded-md tw-px-2 tw-py-1">Argo CD</span>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="panel deploy tw-bg-bg tw-h-full tw-rounded-xl tw-p-6 d-flex flex-column">
+            <div class="d-flex justify-content-between tw-mb-3">
+              <span class="region">multi-account</span>
+              <span class="tw-text-xs tw-font-mono tw-text-ok">✓ deployed</span>
+            </div>
+            <h3 class="tw-text-xl tw-font-semibold">Terraform landing zone</h3>
+            <p class="tw-text-muted tw-text-sm">Reusable modules for VPCs, IAM roles and guardrails. New environments come up from one pull request.</p>
+            <p class="tw-text-sm tw-font-semibold tw-text-ok tw-font-mono">new env setup 3 days → 20 min</p>
+            <div class="d-flex flex-wrap tw-gap-2 tw-mt-auto tw-pt-2">
+              <span class="chip tw-rounded-md tw-px-2 tw-py-1">Terraform</span>
+              <span class="chip tw-rounded-md tw-px-2 tw-py-1">AWS Org</span>
+              <span class="chip tw-rounded-md tw-px-2 tw-py-1">OPA</span>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="panel deploy tw-bg-bg tw-h-full tw-rounded-xl tw-p-6 d-flex flex-column">
+            <div class="d-flex justify-content-between tw-mb-3">
+              <span class="region">us-east-1</span>
+              <span class="tw-text-xs tw-font-mono tw-text-ok">✓ deployed</span>
+            </div>
+            <h3 class="tw-text-xl tw-font-semibold">Cost &amp; alerting overhaul</h3>
+            <p class="tw-text-muted tw-text-sm">Rightsized instances, moved batch jobs to Spot and replaced noisy alerts with SLO-based Grafana dashboards.</p>
+            <p class="tw-text-sm tw-font-semibold tw-text-ok tw-font-mono">monthly bill −38% · alerts −70%</p>
+            <div class="d-flex flex-wrap tw-gap-2 tw-mt-auto tw-pt-2">
+              <span class="chip tw-rounded-md tw-px-2 tw-py-1">Prometheus</span>
+              <span class="chip tw-rounded-md tw-px-2 tw-py-1">Grafana</span>
+              <span class="chip tw-rounded-md tw-px-2 tw-py-1">Spot</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience: git-log style list, dots drawn with CSS ::before -->
+  <section id="log" class="gutter tw-py-16">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <p class="eyebrow tw-mb-2">git log --career</p>
+          <h2 class="tw-text-3xl md:tw-text-4xl tw-font-bold">Experience</h2>
+          <p class="tw-text-muted">Newest first, like any good commit history.</p>
+        </div>
+        <div class="col-lg-8">
+          <ol class="gitlog list-unstyled tw-m-0 d-grid tw-gap-8">
+            <li class="commit position-relative tw-pl-6">
+              <p class="tw-font-mono tw-text-xs tw-mb-1"><span class="hash">a3f9c21</span> <span class="tw-text-muted">· 2024 – now · HEAD</span></p>
+              <h3 class="tw-text-lg tw-font-semibold tw-mb-1">Senior DevOps Engineer, Finlytics</h3>
+              <p class="tw-text-muted tw-m-0">Own the Kubernetes platform for 60 engineers. Built the GitOps pipeline and on-call runbooks.</p>
+            </li>
+            <li class="commit position-relative tw-pl-6">
+              <p class="tw-font-mono tw-text-xs tw-mb-1"><span class="hash">7be04d8</span> <span class="tw-text-muted">· 2022 – 2024</span></p>
+              <h3 class="tw-text-lg tw-font-semibold tw-mb-1">Cloud Engineer, Northstack</h3>
+              <p class="tw-text-muted tw-m-0">Wrote the Terraform landing zone and moved CI from Jenkins to GitHub Actions.</p>
+            </li>
+            <li class="commit position-relative tw-pl-6">
+              <p class="tw-font-mono tw-text-xs tw-mb-1"><span class="hash">01c6e5a</span> <span class="tw-text-muted">· 2020 – 2022 · initial commit</span></p>
+              <h3 class="tw-text-lg tw-font-semibold tw-mb-1">Systems Engineer, Brightpath IT</h3>
+              <p class="tw-text-muted tw-m-0">Linux admin, shell scripting and first steps into AWS. Earned AWS Solutions Architect Associate and CKA.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Contact: Bootstrap form + validation messages -->
+  <section id="contact" class="gutter tw-py-16">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-5">
+          <p class="eyebrow tw-mb-2">contact</p>
+          <h2 class="tw-text-3xl md:tw-text-4xl tw-font-bold">Need a pipeline, a cluster or a smaller cloud bill?</h2>
+          <p class="tw-text-muted tw-text-lg">Tell me about your setup. I reply within one working day.</p>
+          <div class="terminal tw-rounded-xl tw-p-4 tw-mt-6 tw-font-mono tw-text-[13px] tw-leading-7">
+            <div><span class="prompt">$</span> <span class="cmd">echo $EMAIL</span></div>
+            <div class="d-flex align-items-center flex-wrap tw-gap-3">
+              <span id="email" class="hi user-select-all">hello@keerthu.cloud</span>
+              <button id="copy-email" type="button" class="btn btn-line btn-sm tw-font-body" style="--bs-btn-color:#e6edf8;--bs-btn-border-color:#2a3a5c;--bs-btn-hover-bg:#17233d;--bs-btn-hover-color:#fff">Copy</button>
+            </div>
+            <div><span class="prompt">$</span> <span class="cmd">echo $HOURS</span></div>
+            <div>Mon–Fri · 10:00–19:00 IST</div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <form id="contact-form" class="panel tw-rounded-xl tw-p-6" novalidate>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label for="name" class="form-label">Name</label>
+                <input id="name" class="form-control" required placeholder="Priya Sharma">
+                <div class="invalid-feedback">Add your name so I know who to reply to.</div>
+              </div>
+              <div class="col-sm-6">
+                <label for="from" class="form-label">Email</label>
+                <input id="from" type="email" class="form-control" required placeholder="priya@company.com">
+                <div class="invalid-feedback">Enter an email address like name@company.com.</div>
+              </div>
+              <div class="col-12">
+                <label for="msg" class="form-label">What do you need?</label>
+                <textarea id="msg" class="form-control" rows="4" required placeholder="e.g. Move our Node app to Kubernetes and set up CI/CD"></textarea>
+                <div class="invalid-feedback">Write a line or two about the project.</div>
+              </div>
+              <div class="col-12 d-flex flex-wrap align-items-center tw-gap-3">
+                <button class="btn btn-accent tw-px-5" type="submit">Send message</button>
+                <span id="form-status" class="tw-text-sm tw-font-mono tw-text-ok" role="status"></span>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="gutter tw-py-8 tw-border-0 tw-border-t tw-border-solid tw-border-line">
+  <div class="container d-flex flex-wrap justify-content-between tw-gap-3 tw-text-sm tw-text-muted tw-font-mono">
+    <span>© 2026 Keerthu</span>
+    <span class="d-flex tw-gap-4">
+      <a href="https://github.com">GitHub</a>
+      <a href="https://www.linkedin.com">LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+<!-- Bootstrap JS: needed for the mobile menu -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Close the mobile menu after a link is tapped
+  document.querySelectorAll('#menu a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var menu = document.getElementById('menu');
+      if (menu.classList.contains('show') && window.bootstrap) bootstrap.Collapse.getOrCreateInstance(menu).hide();
+    });
+  });
+
+  // Copy email button (falls back to selecting the text)
+  document.getElementById('copy-email').addEventListener('click', function () {
+    var btn = this, el = document.getElementById('email');
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Press Ctrl+C';
+    };
+    try { navigator.clipboard.writeText(el.textContent).then(done, fallback); } catch (e) { fallback(); }
+  });
+
+  // Bootstrap validation; send the data to your backend here
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var status = document.getElementById('form-status');
+    this.classList.add('was-validated');
+    if (!this.checkValidity()) { status.textContent = ''; return; }
+    status.textContent = '200 OK · connect a backend to deliver messages';
+  });
+</script>
+</body>
+</html>
