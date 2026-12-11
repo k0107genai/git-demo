@@ -165,13 +165,6 @@
   .meter { height: 6px; background: var(--raised); }
   .meter > span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
 
-  /* Git-log timeline: line + commit dots */
-  .gitlog { border-left: 2px solid var(--line); }
-  .commit::before {                                     /* the commit dot on the line */
-    content: ""; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px;
-    border-radius: 50%; background: var(--bg); border: 2px solid var(--amber);
-  }
-  .hash { color: var(--amber); }
 
   /* Form inputs recolored */
   .form-control { background: var(--raised); color: var(--fg); border-color: var(--line); }
@@ -205,7 +198,6 @@
       <ul class="navbar-nav ms-auto tw-gap-1 md:tw-gap-4 tw-py-3 md:tw-py-0">
         <li class="nav-item"><a class="nav-link" href="#stack">Stack</a></li>
         <li class="nav-item"><a class="nav-link" href="#deployments">Projects</a></li>
-        <li class="nav-item"><a class="nav-link" href="#log">Experience</a></li>
         <li class="nav-item"><a class="btn btn-accent btn-sm tw-px-4 tw-mt-2 md:tw-mt-0" href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -435,37 +427,6 @@ observability-0   1/1    <span class="prompt">Running</span>  2y
     </div>
   </section>
 
-  <!-- Experience: git-log style list, dots drawn with CSS ::before -->
-  <section id="log" class="gutter tw-py-16">
-    <div class="container">
-      <div class="row g-5">
-        <div class="col-lg-4">
-          <p class="eyebrow tw-mb-2">git log --career</p>
-          <h2 class="tw-text-3xl md:tw-text-4xl tw-font-bold">Experience</h2>
-          <p class="tw-text-muted">Newest first, like any good commit history.</p>
-        </div>
-        <div class="col-lg-8">
-          <ol class="gitlog list-unstyled tw-m-0 d-grid tw-gap-8">
-            <li class="commit position-relative tw-pl-6">
-              <p class="tw-font-mono tw-text-xs tw-mb-1"><span class="hash">a3f9c21</span> <span class="tw-text-muted">· 2024 – now · HEAD</span></p>
-              <h3 class="tw-text-lg tw-font-semibold tw-mb-1">Senior DevOps Engineer, Finlytics</h3>
-              <p class="tw-text-muted tw-m-0">Own the Kubernetes platform for 60 engineers. Built the GitOps pipeline and on-call runbooks.</p>
-            </li>
-            <li class="commit position-relative tw-pl-6">
-              <p class="tw-font-mono tw-text-xs tw-mb-1"><span class="hash">7be04d8</span> <span class="tw-text-muted">· 2022 – 2024</span></p>
-              <h3 class="tw-text-lg tw-font-semibold tw-mb-1">Cloud Engineer, Northstack</h3>
-              <p class="tw-text-muted tw-m-0">Wrote the Terraform landing zone and moved CI from Jenkins to GitHub Actions.</p>
-            </li>
-            <li class="commit position-relative tw-pl-6">
-              <p class="tw-font-mono tw-text-xs tw-mb-1"><span class="hash">01c6e5a</span> <span class="tw-text-muted">· 2020 – 2022 · initial commit</span></p>
-              <h3 class="tw-text-lg tw-font-semibold tw-mb-1">Systems Engineer, Brightpath IT</h3>
-              <p class="tw-text-muted tw-m-0">Linux admin, shell scripting and first steps into AWS. Earned AWS Solutions Architect Associate and CKA.</p>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
 
 
   <!-- Contact: Bootstrap form + validation messages -->
